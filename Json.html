@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Json Example</title>
+</head>
+<body>
+    <h2>StuudentsList</h2>
+    <ul id="StudentsList">
+    </ul>
+<h2>Student Table</h2>
+<table border="1px dotted plum">
+    <tr>
+
+    </tr>
+</table>
+
+    <script>
+   
+          fetch("Student.json")
+        .then(response=>response.json())
+        .then(data=>{
+        let list = document.getElementById("StudentsList");
+        data.forEach(student => {
+            let li = document.createElement("li");
+            li.textContent = student.name +"-" + student.course + "-" + student.age;
+             list.appendChild(li);    
+        }); 
+        });
+        let table = document.getElementById("Studentable");
+        data.forEach(student=>{
+            let row = table.insertRow();
+            row.instruction(0).innerText= student.name;
+            row.instruction(1).innerText= student.age;
+            row.instruction(2).innerText= student.course;
+        });
+
+    </script>
+</body>
+</html>
+
